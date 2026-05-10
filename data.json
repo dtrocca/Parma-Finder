@@ -1,0 +1,108 @@
+{
+  "mon": [
+    {
+      "name": "The Public House",
+      "suburb": "Fitzroy",
+      "address": "433 Smith St, Fitzroy VIC 3065",
+      "price": "$18",
+      "notes": "Classic parm + pot combo. One of Fitzroy's best kept Monday secrets.",
+      "tags": ["Pot included", "Live music"]
+    },
+    {
+      "name": "Corner Hotel",
+      "suburb": "Richmond",
+      "address": "57 Swan St, Richmond VIC 3121",
+      "price": "$20",
+      "notes": "Generous serving with all toppings. Book ahead — it fills up fast.",
+      "tags": ["Huge serving", "Booking recommended"]
+    }
+  ],
+  "tue": [
+    {
+      "name": "Reverence Hotel",
+      "suburb": "Footscray",
+      "address": "28 Droop St, Footscray VIC 3011",
+      "price": "$16",
+      "notes": "Parm + chips + salad for $16. Hard to beat in the west.",
+      "tags": ["Full meal deal", "Best value"]
+    },
+    {
+      "name": "The Napier Hotel",
+      "suburb": "Fitzroy",
+      "address": "210 Napier St, Fitzroy VIC 3065",
+      "price": "$19",
+      "notes": "Craft beer on tap and a cracking parma. Members get a discount.",
+      "tags": ["Craft beer", "Members discount"]
+    },
+    {
+      "name": "Gerald's Bar",
+      "suburb": "Carlton North",
+      "address": "386 Rathdowne St, Carlton North VIC 3054",
+      "price": "$22",
+      "notes": "A gourmet twist on the classic — worth every cent.",
+      "tags": ["Gourmet", "Natural wine"]
+    }
+  ],
+  "wed": [
+    {
+      "name": "The Standard Hotel",
+      "suburb": "Fitzroy",
+      "address": "293 Fitzroy St, Fitzroy VIC 3065",
+      "price": "$17",
+      "notes": "Old school pub vibes, no-frills parma done right.",
+      "tags": ["Classic pub", "No bookings"]
+    },
+    {
+      "name": "Swan Hotel",
+      "suburb": "Fitzroy",
+      "address": "427 Swan St, Fitzroy VIC 3065",
+      "price": "$18",
+      "notes": "Great beer garden out back. Perfect for a warm Wednesday evening.",
+      "tags": ["Beer garden", "Dog friendly"]
+    }
+  ],
+  "thu": [
+    {
+      "name": "The Local Taphouse",
+      "suburb": "St Kilda",
+      "address": "184 Carlisle St, St Kilda East VIC 3183",
+      "price": "$21",
+      "notes": "40+ taps and a parma to match. Thursday night institution.",
+      "tags": ["40+ taps", "Pot included"]
+    },
+    {
+      "name": "Prahran Hotel",
+      "suburb": "Prahran",
+      "address": "82 High St, Prahran VIC 3181",
+      "price": "$19",
+      "notes": "Late kitchen until 10pm. Great if you're knocking off after 8.",
+      "tags": ["Late kitchen", "Outdoor seating"]
+    },
+    {
+      "name": "The Brunswick Hotel",
+      "suburb": "Brunswick",
+      "address": "174 Sydney Rd, Brunswick VIC 3056",
+      "price": "$16",
+      "notes": "Cheapest parma in the north. No frills, just value.",
+      "tags": ["Best value", "Cash only"]
+    }
+  ],
+  "fri": [
+    {
+      "name": "Palace Hotel",
+      "suburb": "Werribee",
+      "address": "2 Watton St, Werribee VIC 3030",
+      "price": "$18",
+      "notes": "Western suburbs gem. Pot included on Fridays.",
+      "tags": ["Pot included", "Family friendly"]
+    },
+    {
+      "name": "The Gem Bar & Dining",
+      "suburb": "Collingwood",
+      "address": "72 Smith St, Collingwood VIC 3066",
+      "price": "$20",
+      "notes": "Upstairs bar, great vibe to kick off the weekend.",
+      "tags": ["Weekend vibes", "Cocktail bar"]
+    }
+  ]
+}

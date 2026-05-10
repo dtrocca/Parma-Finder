@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parma Night Finder — Melbourne</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-50:  #E1F5EE;
+      --green-100: #9FE1CB;
+      --green-400: #1D9E75;
+      --green-600: #0F6E56;
+      --green-800: #085041;
+      --amber-50:  #FAEEDA;
+      --amber-400: #EF9F27;
+      --amber-600: #854F0B;
+      --blue-50:   #E6F1FB;
+      --blue-400:  #378ADD;
+      --blue-600:  #185FA5;
+      --gray-100:  #F4F2EC;
+      --gray-200:  #E8E6DF;
+      --gray-400:  #888780;
+      --gray-800:  #2C2C2A;
+      --text:      #1a1a18;
+      --text-muted: #6b6b67;
+      --radius:    12px;
+      --radius-sm: 8px;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #FAFAF7;
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* Header */
+    header {
+      background: var(--green-800);
+      padding: 3rem 1.5rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 20% 50%, rgba(29,158,117,0.25) 0%, transparent 60%),
+                        radial-gradient(circle at 80% 20%, rgba(29,158,117,0.15) 0%, transparent 50%);
+    }
+    .header-inner { position: relative; z-index: 1; }
+    .header-eyebrow {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--green-100);
+      margin-bottom: 10px;
+    }
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+    header h1 span { color: var(--green-100); }
+    .header-sub {
+      font-size: 15px;
+      color: rgba(255,255,255,0.65);
+      max-width: 380px;
+      margin: 0 auto;
+    }
+
+    /* Day nav */
+    .day-nav {
+      background: #fff;
+      border-bottom: 1px solid var(--gray-200);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .day-nav-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+    }
+    .day-btn {
+      padding: 16px 8px 14px;
+      text-align: center;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      border-bottom: 3px solid transparent;
+      transition: background 0.15s, border-color 0.15s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .day-btn:hover { background: var(--gray-100); }
+    .day-btn.active {
+      border-bottom-color: var(--green-400);
+      background: var(--green-50);
+    }
+    .day-name {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .day-btn.active .day-name { color: var(--green-600); }
+    .day-count {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .day-btn.active .day-count { color: var(--green-400); }
+
+    /* Main content */
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 1.25rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--text);
+    }
+    .section-count {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Venue cards */
+    .venue-list { display: flex; flex-direction: column; gap: 12px; }
+
+    .venue-card {
+      background: #fff;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      transition: box-shadow 0.15s, transform 0.15s;
+      animation: slideUp 0.25s ease both;
+    }
+    .venue-card:hover {
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+      transform: translateY(-1px);
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .venue-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 6px;
+    }
+    .venue-name {
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .venue-price {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--green-400);
+      white-space: nowrap;
+      margin-left: 12px;
+    }
+    .venue-suburb {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .venue-suburb svg {
+      vertical-align: -2px;
+      margin-right: 3px;
+    }
+    .venue-notes {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+    .venue-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+    .tag-green { background: var(--green-50); color: var(--green-600); }
+    .tag-amber { background: var(--amber-50); color: var(--amber-600); }
+    .tag-blue  { background: var(--blue-50);  color: var(--blue-600); }
+    .tag-gray  { background: var(--gray-100); color: var(--gray-400); }
+
+    /* Empty state */
+    .empty {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--text-muted);
+    }
+    .empty-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .empty h3 { font-size: 1.1rem; color: var(--text); margin-bottom: 6px; }
+    .empty p  { font-size: 14px; }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--gray-200);
+    }
+    footer a { color: var(--green-600); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* Responsive */
+    @media (max-width: 520px) {
+      .day-name { font-size: 12px; }
+      .day-count { display: none; }
+      header { padding: 2rem 1rem 1.5rem; }
+      .venue-card { padding: 1rem 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <p class="header-eyebrow">Melbourne</p>
+    <h1>Parma Night <span>Finder</span></h1>
+    <p class="header-sub">Find the best chicken parma specials across Melbourne, every night of the week.</p>
+  </div>
+</header>
+
+<nav class="day-nav" aria-label="Day selector">
+  <div class="day-nav-inner" id="day-nav"></div>
+</nav>
+
+<main>
+  <div id="content"></div>
+</main>
+
+<footer>
+  <p>Know a parma night we're missing? <a href="mailto:hello@parmanightfinder.com.au">Let us know →</a></p>
+</footer>
+
+<script>
+  const DAYS = [
+    { id: 'mon', label: 'Monday',    short: 'Mon' },
+    { id: 'tue', label: 'Tuesday',   short: 'Tue' },
+    { id: 'wed', label: 'Wednesday', short: 'Wed' },
+    { id: 'thu', label: 'Thursday',  short: 'Thu' },
+    { id: 'fri', label: 'Friday',    short: 'Fri' },
+  ];
+
+  const TAG_COLORS = {
+    'Pot included':          'tag-green',
+    'Best value':            'tag-green',
+    'Full meal deal':        'tag-green',
+    'Huge serving':          'tag-green',
+    'Family friendly':       'tag-green',
+    'Dog friendly':          'tag-green',
+    'Live music':            'tag-blue',
+    'Craft beer':            'tag-blue',
+    'Natural wine':          'tag-blue',
+    'Cocktail bar':          'tag-blue',
+    '40+ taps':              'tag-blue',
+    'Outdoor seating':       'tag-blue',
+    'Beer garden':           'tag-blue',
+    'Weekend vibes':         'tag-blue',
+    'Booking recommended':   'tag-amber',
+    'Members discount':      'tag-amber',
+    'Gourmet':               'tag-amber',
+    'Late kitchen':          'tag-amber',
+    'Cash only':             'tag-amber',
+    'Drive required':        'tag-amber',
+  };
+
+  function tagClass(tag) {
+    return TAG_COLORS[tag] || 'tag-gray';
+  }
+
+  let venues = {};
+  let activeDay = null;
+
+  async function loadData() {
+    try {
+      const res = await fetch('data.json');
+      venues = await res.json();
+    } catch (e) {
+      console.warn('Could not load data.json, using fallback data.');
+      venues = {};
+    }
+    // Pick today's weekday or default to Monday
+    const todayIndex = new Date().getDay(); // 0=Sun, 1=Mon...5=Fri, 6=Sat
+    const defaultIndex = (todayIndex >= 1 && todayIndex <= 5) ? todayIndex - 1 : 0;
+    activeDay = DAYS[defaultIndex].id;
+    renderNav();
+    renderContent();
+  }
+
+  function renderNav() {
+    const nav = document.getElementById('day-nav');
+    nav.innerHTML = '';
+    DAYS.forEach(day => {
+      const count = (venues[day.id] || []).length;
+      const btn = document.createElement('button');
+      btn.className = 'day-btn' + (activeDay === day.id ? ' active' : '');
+      btn.setAttribute('aria-pressed', activeDay === day.id ? 'true' : 'false');
+      btn.setAttribute('aria-label', `${day.label}, ${count} venue${count !== 1 ? 's' : ''}`);
+      btn.innerHTML = `<span class="day-name">${day.short}</span><span class="day-count">${count} venue${count !== 1 ? 's' : ''}</span>`;
+      btn.addEventListener('click', () => {
+        activeDay = day.id;
+        renderNav();
+        renderContent();
+      });
+      nav.appendChild(btn);
+    });
+  }
+
+  function renderContent() {
+    const content = document.getElementById('content');
+    const list = venues[activeDay] || [];
+    const day = DAYS.find(d => d.id === activeDay);
+
+    if (list.length === 0) {
+      content.innerHTML = `
+        <div class="empty">
+          <div class="empty-icon">🍺</div>
+          <h3>No venues listed yet for ${day.label}</h3>
+          <p>Add some to <code>data.json</code> to get started.</p>
+        </div>`;
+      return;
+    }
+
+    const cards = list.map((v, i) => {
+      const tags = (v.tags || []).map(t =>
+        `<span class="tag ${tagClass(t)}">${t}</span>`
+      ).join('');
+      const addressLine = v.address
+        ? `<span title="${v.address}">${v.suburb} &middot; <small>${v.address}</small></span>`
+        : v.suburb;
+      return `
+        <article class="venue-card" style="animation-delay:${i * 0.06}s">
+          <div class="venue-top">
+            <span class="venue-name">${v.name}</span>
+            <span class="venue-price">${v.price}</span>
+          </div>
+          <div class="venue-suburb">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            ${addressLine}
+          </div>
+          <p class="venue-notes">${v.notes}</p>
+          <div class="venue-tags">${tags}</div>
+        </article>`;
+    }).join('');
+
+    content.innerHTML = `
+      <div class="section-header">
+        <h2 class="section-title">${day.label} parma nights</h2>
+        <span class="section-count">${list.length} venue${list.length !== 1 ? 's' : ''}</span>
+      </div>
+      <div class="venue-list">${cards}</div>`;
+  }
+
+  loadData();
+</script>
+</body>
+</html>
